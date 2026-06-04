@@ -1,1645 +1,1119 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-      <meta http-equiv="X-UA-Compatible" content="ie=edge">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title> Betipstar - Prediction Tips and Tipster HTML Template</title>
-      <!-- favicon -->
-      <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-      <!-- bootstrap -->
-      <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
-      <!-- fontawesome icon  -->
-      <link rel="stylesheet" href="./assets/css/fontawesome.min.css">
-      <!-- animate.css -->
-      <link rel="stylesheet" href="./assets/css/animate.css">
-      <!-- Owl Carousel -->
-      <link rel="stylesheet" href="./assets/css/owl.carousel.css">
-      <!-- stylesheet -->
-      <link rel="stylesheet" href="./assets/css/style.css">
-      <!-- responsive -->
-      <link rel="stylesheet" href="./assets/css/responsive.css">
-  </head>
-  <body data-spy="scroll" data-target="#navbar" data-offset="0">
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M POLLA2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap');
 
-      <!-- preloader begin -->
-      <div class="preloader">
-          <img src="./assets/img/preloader.gif" alt="">
+  :root {
+    --bg: #07100a;
+    --card: #0e1c11;
+    --border: #1a3020;
+    --green: #00e676;
+    --yellow: #ffd600;
+    --red: #ff1744;
+    --text: #e8f5e9;
+    --muted: #4a7055;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* TOPBAR */
+  #topbar {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  #topbar.visible { display: flex; }
+  #topbar span { color: var(--muted); }
+  #topbar strong { color: var(--green); }
+  #topbar button {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+    width: auto;
+    margin: 0;
+  }
+  #topbar button:hover { border-color: var(--red); color: var(--red); }
+
+  section {
+    display: none;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 15px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 14px;
+  }
+
+  h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    color: var(--muted);
+    margin: 12px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin: 10px 0 3px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    background: #0a1a0d;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Barlow', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 8px;
+  }
+  input:focus, select:focus { border-color: var(--green); }
+  select option { background: #0e1c11; }
+
+  button {
+    width: 100%;
+    padding: 11px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  button:active { transform: scale(0.98); }
+  button:hover { opacity: 0.88; }
+  .green { background: var(--green); color: #000; }
+  .yellow { background: var(--yellow); color: #000; }
+  .red { background: var(--red); color: #fff; }
+
+  /* AUTOCOMPLETE */
+  .suggest {
+    background: var(--card);
+    border: 1px solid var(--green);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    position: absolute;
+    width: 100%;
+    z-index: 20;
+  }
+  .suggest div {
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.1s;
+  }
+  .suggest div:hover { background: #122918; color: var(--green); }
+  .autocomplete-wrap { position: relative; }
+
+  /* POLLA CARDS */
+  .polla-card {
+    background: #0a1a0d;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .polla-card .fase-tag {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--border);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    color: var(--yellow);
+  }
+
+  /* STATUS */
+  #status, #status-app {
+    font-size: 13px;
+    margin-top: 6px;
+    min-height: 18px;
+    color: var(--yellow);
+  }
+  #status.ok, #status-app.ok { color: var(--green); }
+  #status.err, #status-app.err { color: var(--red); }
+
+  /* ADMIN */
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .admin-grid button { margin-top: 0; }
+  .stat-box {
+    background: #0a1a0d;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .stat-box .val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .stat-box .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .admin-divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+  /* EMPTY STATE */
+  .empty {
+    text-align: center;
+    padding: 30px 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .empty span { font-size: 28px; display: block; margin-bottom: 6px; }
+
+  /* TICKETS */
+  .tickets{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:15px
+  }
+  .ticket{
+    padding:20px;
+    border-radius:14px;
+    cursor:pointer;
+    text-align:center;
+    font-weight:bold;
+    transition:.3s;
+    position:relative;
+    overflow:hidden;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+  }
+  .ticket:hover{
+    transform:translateY(-5px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  }
+  .t1{background:#ffd600;color:#000}
+  .t2{background:#2196f3;color:#fff}
+  .t3{background:#ff1744;color:#fff}
+
+  /* MODAL */
+  .modal-bg{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    z-index:999;
+    justify-content:center;
+    align-items:center;
+    overflow-y:auto;
+    padding:20px;
+  }
+  .modal-bg.active {
+    display: flex;
+  }
+  .modal-card{
+    background:#0e1c11;
+    padding:20px;
+    border-radius:15px;
+    width:90%;
+    max-width:600px;
+    border: 1px solid var(--border);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .counter{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    align-items:center;
+    margin:15px;
+    background: #0a1a0d;
+    padding: 15px;
+    border-radius: 8px;
+  }
+  .counter button{
+    width:50px;
+    margin:0;
+  }
+  .counter span {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--green);
+    min-width: 40px;
+    text-align: center;
+  }
+
+  .dynamicPolla{
+    border:1px solid var(--border);
+    padding:15px;
+    border-radius:10px;
+    margin:10px 0;
+    background: #0a1a0d;
+  }
+
+  .dynamicPolla h4 {
+    margin-top: 0;
+  }
+
+  .dynamicPolla input {
+    margin-bottom: 8px;
+  }
+
+  .total-box {
+    background: #0a1a0d;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    margin: 15px 0;
+    border: 2px solid var(--green);
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  .total-box .lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  .total-box .val {
+    font-size: 28px;
+    color: var(--green);
+    font-weight: bold;
+  }
+
+  .ball{
+    position:fixed;
+    font-size:28px;
+    animation:fly 2s linear forwards;
+    pointer-events: none;
+  }
+  @keyframes fly{
+    0%{transform:translateY(100px) scale(1)}
+    100%{transform:translateY(-100vh) rotate(720deg);opacity:0}
+  }
+
+  /* SORTEO */
+  .sorteo-section {
+    display: none;
+  }
+  .sorteo-section.active {
+    display: block;
+  }
+
+  .countdown {
+    background: var(--red);
+    padding: 20px;
+    text-align: center;
+    color: white;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .countdown-time {
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .winner-section {
+    background: linear-gradient(135deg, #00e676 0%, #2196f3 100%);
+    color: #000;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 12px;
+    margin-top: 20px;
+    display: none;
+    animation: slideIn 0.5s ease;
+  }
+
+  .winner-section.show {
+    display: block;
+  }
+
+  .winner-section h2 {
+    font-size: 2em;
+    margin-bottom: 15px;
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+  }
+
+  .winner-name {
+    font-size: 2.5em;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    margin: 20px 0;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  .winner-info {
+    font-size: 14px;
+    margin: 10px 0;
+    font-weight: 500;
+  }
+
+  .participantes-section {
+    background: #0a1a0d;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    border: 1px solid var(--border);
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .participantes-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+
+  .participante-card {
+    background: var(--card);
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 3px solid var(--green);
+    font-size: 12px;
+  }
+
+  .participante-card strong {
+    display: block;
+    color: var(--green);
+    margin-bottom: 5px;
+  }
+
+  .participante-card small {
+    color: var(--muted);
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .nav-tabs button {
+    margin: 0;
+    padding: 10px 20px;
+    flex: 1;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .nav-tabs button.active {
+    background: var(--green);
+    color: #000;
+  }
+
+  @media (max-width: 600px) {
+    .tickets {
+      grid-template-columns: 1fr;
+    }
+    .modal-card {
+      max-width: 100%;
+    }
+    .nav-tabs {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div><span>Sesión: </span><strong id="topbar-email">—</strong></div>
+  <button onclick="logout()">Cerrar sesión</button>
+</div>
+
+<!-- AUTH -->
+<section id="auth" style="display:block">
+  <div class="card">
+    <h3>M POLLA2026</h3>
+    <label>Correo</label>
+    <input id="email" type="email" placeholder="tu@correo.com">
+    <label>Contraseña</label>
+    <input id="pass" type="password" placeholder="••••••••">
+    <div id="status"></div>
+    <button class="green" onclick="login()">Entrar</button>
+    <button class="yellow" onclick="register()">Registrar</button>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app">
+  
+  <!-- NAV TABS -->
+  <div class="nav-tabs">
+    <button class="active" onclick="switchTab('pollas')">Mis Pollas</button>
+    <button onclick="switchTab('comprar')">Comprar</button>
+    <button onclick="switchTab('sorteo')">Sorteo</button>
+  </div>
+
+  <!-- TAB: MIS POLLAS -->
+  <div id="tab-pollas" class="tab-content">
+    <div class="card">
+      <h3>Crear Polla</h3>
+
+      <label>Fase</label>
+      <select id="fase">
+        <option value="1">Fase 1 — $5</option>
+        <option value="2">Fase 2 — $7</option>
+        <option value="3">Fase 3 — $12</option>
+      </select>
+
+      <label>Campeón</label>
+      <div class="autocomplete-wrap">
+        <input id="campeon" placeholder="Ej: Brasil" autocomplete="off" onkeyup="buscar(this,'sugerencias')">
+        <div id="sugerencias" class="suggest" style="display:none"></div>
       </div>
-      <!-- preloader end -->
 
-      <!-- header begin -->
-      <div class="header">
-        <div class="header-top">
-          <div class="container">
-            <div class="row justify-content-between">
-              <div class="col-xl-5 col-lg-5 col-md-7">
-                <div class="support-info">
-                  <ul>
-                    <li>
-                      <span class="icon">
-                        <i class="far fa-envelope"></i>
-                      </span>
-                      <span class="text">
-                        yourmail@domain.com
-                      </span>
-                    </li>
-                    <li>
-                      <span class="icon">
-                        <i class="fas fa-phone"></i>
-                      </span>
-                      <span class="text">
-                        +880 1952 000000
-                      </span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div class="col-xl-2 col-lg-2 d-xl-block d-lg-block d-none">
-                <div class="logo">
-                    <a href="index.html">
-                        <img src="./assets/img/logo1.png" alt="">
-                    </a>
-                </div>
-              </div>
-              <div class="col-xl-5 col-lg-5 col-md-5">
-                <div class="date">
-                  <ul>
-                    <li>
-                      <span class="icon">
-                        <i class="fas fa-calendar-alt"></i>
-                      </span>
-                      <span class="text">
-                        <span id="date"></span>
-                        <span id="month"></span>
-                        <span id="year"></span>
-                      </span>
-                    </li>
-                    <li>
-                      <span class="icon">
-                        <i class="fas fa-clock"></i>
-                      </span>
-                      <span class="text">
-                        <span id="hours"></span>:<span id="minutes"></span>:<span id="seconds"></span>
-                      </span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
+      <label>Subcampeón</label>
+      <div class="autocomplete-wrap">
+        <input id="subcampeon" placeholder="Ej: Argentina" autocomplete="off" onkeyup="buscar(this,'sug2')">
+        <div id="sug2" class="suggest" style="display:none"></div>
+      </div>
+
+      <label>Tercero</label>
+      <input id="tercero" placeholder="Ej: Francia">
+
+      <label>Cuarto</label>
+      <input id="cuarto" placeholder="Ej: España">
+
+      <div id="status-app"></div>
+      <button class="green" onclick="guardar()">Guardar Polla</button>
+    </div>
+
+    <div class="card">
+      <h3>Mis Pollas</h3>
+      <div id="mis"><div class="empty"><span>🏆</span>Aún no tienes pollas guardadas</div></div>
+    </div>
+  </div>
+
+  <!-- TAB: COMPRAR -->
+  <div id="tab-comprar" class="tab-content" style="display:none">
+    <div class="card">
+      <h3>🎟️ Compra tu Fase Mundial 2026</h3>
+      <p style="color: var(--muted); font-size: 13px; margin-bottom: 15px;">Selecciona la fase y cantidad de pollas</p>
+      <div class="tickets">
+        <div class="ticket t1" onclick="openTicket(1,5)">FASE 1<br>$5</div>
+        <div class="ticket t2" onclick="openTicket(2,7)">FASE 2<br>$7</div>
+        <div class="ticket t3" onclick="openTicket(3,12)">FASE 3<br>$12</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: SORTEO -->
+  <div id="tab-sorteo" class="tab-content sorteo-section" style="display:none">
+    <div class="card">
+      <h3>🎁 SORTEO EN VIVO</h3>
+      
+      <div class="countdown">
+        Tiempo restante: <span class="countdown-time" id="countdown">07:00:00:00</span>
+      </div>
+
+      <button class="yellow" id="btn-sortear-participar" onclick="sortearGanador()" style="margin-top: 0;">
+        🎲 REALIZAR SORTEO
+      </button>
+
+      <div class="participantes-section">
+        <h4>👥 Participantes Inscritos</h4>
+        <p style="color: var(--muted); font-size: 12px; margin: 10px 0;">
+          Total: <strong style="color: var(--green);" id="total-participantes">0</strong>
+        </p>
+        <div class="participantes-list" id="lista-participantes"></div>
+      </div>
+
+      <div class="winner-section" id="winner-section">
+        <h2>🎉 ¡GANADOR! 🎉</h2>
+        <div class="winner-name" id="ganador-nombre"></div>
+        <div class="winner-info">
+          📧 <span id="ganador-email"></span>
         </div>
-        <div class="header-bottom">
-          <div class="container">
-            <div class="row d-xl-none d-lg-none d-flex">
-              <div class="col-8">
-                <a href="index.html" class="mobile-logo">
-                  <img src="./assets/img/logo.png" alt="">
-                  Betiptar
-                </a>
-              </div>
-              <div class="col-4 d-flex align-items-center justify-content-end">
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                  <svg aria-hidden="true" focusable="false" data-prefix="fal" data-icon="bars" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="svg-inline--fa fa-bars fa-w-14 fa-fw fa-2x"><path fill="currentColor" d="M442 114H6a6 6 0 0 1-6-6V84a6 6 0 0 1 6-6h436a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6zm0 160H6a6 6 0 0 1-6-6v-24a6 6 0 0 1 6-6h436a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6zm0 160H6a6 6 0 0 1-6-6v-24a6 6 0 0 1 6-6h436a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6z" class=""></path></svg>
-                </button>
-              </div>
-            </div>
-              <div class="row justify-content-center">
-                  <div class="col-xl-12 col-lg-12">
-                      <div class="mainmenu">
-                          <nav class="navbar navbar-expand-lg">
-                            
-                              <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                                <div class="scalaction">
-                                  <div class="row">
-                                    <div class="col-xl-5 col-lg-5">
-                                      <ul class="navbar-nav">
-                                        <li class="nav-item active">
-                                          <a class="nav-link" href="index.html">Home </a>
-                                        </li>
-                                        <li class="nav-item">
-                                          <a class="nav-link" href="about.html">About us</a>
-                                        </li>
-                                        <li class="nav-item dropdown">
-                                          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown3" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                            Tipster
-                                          </a>
-                                          <div class="dropdown-menu" aria-labelledby="navbarDropdown3">
-                                            <a class="dropdown-item" href="tipster.html">Tipster</a>
-                                            <a class="dropdown-item" href="tipster-details.html">Tipster Details</a>
-                                          </div>
-                                        </li>
-                                        <li class="nav-item">
-                                          <a class="nav-link" href="subscription-plan.html">Plans</a>
-                                        </li>
-                                      </ul>
-                                    </div>
-                                    <div class="col-xl-2 col-lg-2 d-xl-block d-lg-block d-none">
-                                      <div class="space"></div>
-                                    </div>
-                                    <div class="col-xl-5 col-lg-5">
-                                      <ul class="navbar-nav">
-                                        <li class="nav-item">
-                                          <a class="nav-link" href="bookmakers.html">Bookmakers</a>
-                                        </li>
-                                        <li class="nav-item dropdown">
-                                          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                            Blog
-                                          </a>
-                                          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                            <a class="dropdown-item" href="blog.html">Blog Post</a>
-                                            <a class="dropdown-item" href="blog-details.html">Blog Details</a>
-                                          </div>
-                                        </li>
-                                        <li class="nav-item dropdown">
-                                          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                            Pages
-                                          </a>
-                                          <div class="dropdown-menu" aria-labelledby="navbarDropdown2">
-                                            <a class="dropdown-item" href="add-tips.html">Add tips</a>
-                                            <a class="dropdown-item" href="error.html">Error 404</a>
-                                            <a class="dropdown-item" href="faq.html">faq</a>
-                                            <a class="dropdown-item" href="login.html">login</a>
-                                            <a class="dropdown-item" href="registration.html">registration</a>
-                                            <a class="dropdown-item" href="terms-and-condition.html">term & condition</a>
-                                          </div>
-                                        </li>
-                                        <li class="nav-item">
-                                          <a class="nav-link" href="contact.html">Contact</a>
-                                        </li>
-                                      </ul>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </nav>
-                      </div>
-                  </div>
-              </div>
-          </div>
-        </div>
-      </div>
-      <!-- header end -->
-
-      <!-- banner begin -->
-      <div class="banner" id="header">
-          <div class="container">
-              <div class="row justify-content-center">
-                  <div class="col-xl-9 col-lg-10 col-md-9">
-                      <div class="banner-content">
-                          <h4 class="subtitle">Get probable winning tips from $1</h4>
-                          <h1> Platform for sports prediction tipsters </h1>
-                          <p>Get probable winning tips from professional betting tipsters across all sports<br/> and offers from leading bookmakers!</p>
-                          <a href="#" class="banner-btn">
-                              Find Your Tips
-                          </a>
-                      </div>
-                  </div>
-                  <div class="col-xl-3 col-lg-3 d-xl-flex d-lg-flex d-block align-items-end">
-                    <div class="part-img">
-                      <img src="./assets/img/banner-img.png" alt="">
-                    </div>
-                  </div>
-              </div>
-          </div>
-      </div>
-      <!-- banner end -->
-
-      <!-- how it works begin -->
-      <div class="how-it-works">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-xl-8 col-lg-9 col-md-10">
-              <div class="section-title">
-                <h4 class="sub-title">
-                  How It works
-                </h4>
-                <h2>Get Started with Easiest Steps</h2>
-                <p>Get probable winning tips from professional betting tipsters across  all sports<br/>
-                  and offers from leading bookmakers! See how it works!</p>
-              </div>
-            </div>
-          </div>
-          <div class="row justify-content-center">
-            <div class="col-xl-4 col-lg-4 col-sm-9 col-md-6">
-              <div class="single-process">
-                <div class="part-img">
-                  <img src="./assets/img/process-1.png" alt="">
-                </div>
-                <div class="part-text">
-                  <h3 class="title"><span class="number"> 01.</span> Find your tipster</h3>
-                  <p>Explore thousands of exprienced tipsters with verified picks and statistics.</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-4 col-lg-4 col-sm-9 col-md-6">
-              <div class="single-process">
-                <div class="part-img">
-                  <img src="./assets/img/process-2.png" alt="">
-                </div>
-                <div class="part-text">
-                  <h3 class="title"><span class="number"> 02.</span> Get your tips via email</h3>
-                  <p>Select your tipsters and subscribe to get betting tips on your email!</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-4 col-lg-4 col-sm-9 col-md-6">
-              <div class="single-process">
-                <div class="part-img">
-                  <img src="./assets/img/process-3.png" alt="">
-                </div>
-                <div class="part-text">
-                  <h3 class="title"><span class="number"> 03.</span> Place a bet & win</h3>
-                  <p>When you receive a tip, open your favourite bookmaker's website and place the bet.</p>
-                </div>
-              </div>
-            </div>          
-          </div>
-        </div>
-      </div>
-      <!-- how it works end -->
-
-      <!-- about begin -->
-      <div class="about">
-        <img src="./assets/img/banner-shape.png" alt="" class="banner-shape">
-        <img src="./assets/img/banner-shape.png" alt="" class="banner-shape">
-        <div class="container">
-          <div class="row justify-content-xl-between justify-content-lg-between justify-content-md-center">
-            <div class="col-xl-6 col-lg-7 col-md-9">
-              <div class="part-text">
-                <h4 class="subtitle">Know About Us</h4>
-                <h2>Get profit from our Tipster </h2>
-                <p>We believe that Betipter is the most extensive betting platform available for all kind of sports bettors, who are really wanting to bet on online betting site. We’ve built tools that help provide responsibility to your betting decisions.</p><p>We've highlighted your personal strengths and weaknesses, as well as providing knowledgeable tipsters that would compliment your existing betting portfolio.</p>
-                <a href="#0" class="learn-more-btn">Learn More</a>
-              </div>
-            </div>
-            <div class="col-xl-5 col-lg-5">
-              <div class="part-img">
-                <img src="./assets/img/about.png" alt="">
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- about end -->
-
-      <!-- leaderboard begin  -->
-      <div class="leaderboard">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-xl-8 col-lg-8 col-md-10">
-              <div class="section-title">
-                <h4 class="sub-title">
-                  Tipster Rankings
-                </h4>
-                <h2>Our most profited tipster</h2>
-                <p>Get probable winning tips from professional betting tipsters across  all sports<br/>
-                  and offers from leading bookmakers! See how it works!</p>
-              </div>
-            </div>
-          </div>
-          <div class="row justify-content-center">
-            <div class="col-xl-12 col-lg-12">
-              <div class="leaderboard-table">
-                <table class="table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Rank</th>
-                      <th scope="col">Tipster</th>
-                      <th scope="col">Profit</th>
-                      <th scope="col">Roi</th>
-                      <th scope="col">Strike Rate</th>
-                      <th scope="col">Avr. Odds</th>
-                      <th scope="col">Price Per Tips</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">
-                        <img src="./assets/img/rank/one.png" class="ranked-sticker" alt="">
-                      </th>
-                      <td>
-                        <a href="#0" class="tipster-pic">
-                          <img src="./assets/img/people/team-member-8.jpg" alt="">
-                        </a>
-                      </td>
-                      <td>
-                        <span class="profit">
-                          +20612.12
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          31.4%
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          35%
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data"> 
-                          7.66
-                        </span>
-                      </td>
-                      <td>
-                        <a href="#0" class="buy-tips-btn">
-                          Buy tips from $21
-                        </a>  
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">
-                        <img src="./assets/img/rank/two.png" class="ranked-sticker" alt="">
-                      </th>
-                      <td>
-                        <a href="#0" class="tipster-pic">
-                          <img src="./assets/img/people/team-member-7.jpg" alt="">
-                        </a>
-                      </td>
-                      <td>
-                        <span class="profit">
-                          +20612.12
-                        </span>
-                      </td><td>
-                        <span class="single-data">
-                          31.4%
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          35%
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data"> 
-                          7.66
-                        </span>
-                      </td>
-                      <td>
-                        <a href="#0" class="buy-tips-btn">
-                          Buy tips from $20
-                        </a>  
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">
-                        <img src="./assets/img/rank/three.png" class="ranked-sticker" alt="">
-                      </th>
-                      <td>
-                        <a href="#0" class="tipster-pic">
-                          <img src="./assets/img/people/team-member-6.jpg" alt="">
-                        </a>
-                      </td>
-                      <td>
-                        <span class="profit">
-                          +20612.12
-                        </span>
-                      </td><td>
-                        <span class="single-data">
-                          31.4%
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          35%
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data"> 
-                          7.66
-                        </span>
-                      </td>
-                      <td>
-                        <a href="#0" class="buy-tips-btn">
-                          Buy tips from $15
-                        </a>  
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">
-                        4<span class="rank-number"> th</span>
-                      </th>
-                      <td>
-                        <a href="#0" class="tipster-pic">
-                          <img src="./assets/img/people/team-member-4.jpg" alt="">
-                        </a>
-                      </td>
-                      <td>
-                        <span class="profit">
-                          +20612.12
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          31.4%
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          35%
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data"> 
-                          7.66
-                        </span>
-                      </td>
-                      <td>
-                        <a href="#0" class="buy-tips-btn">
-                          Buy tips from $33
-                        </a>  
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">
-                        5<span class="rank-number"> th</span>
-                      </th>
-                      <td>
-                        <a href="#0" class="tipster-pic">
-                          <img src="./assets/img/people/team-member-5.jpg" alt="">
-                        </a>
-                      </td>
-                      <td>
-                        <span class="profit">
-                          +20612.12
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          31.4%
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          35%
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data"> 
-                          7.66
-                        </span>
-                      </td>
-                      <td>
-                        <a href="#0" class="buy-tips-btn">
-                          Buy tips from $11
-                        </a>  
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- leaderboard end  -->
-
-      <!-- statics begin -->
-      <div class="statics">
-        <img src="./assets/img/statics/statics-bg.png" alt="" class="shape">
-        <div class="container">
-              <div class="part-statics">
-                <div class="row">
-                  <div class="col-xl-3 col-lg-3 col-sm-6 col-md-3">
-                    <div class="single-static">
-                      <div class="part-img">
-                        <img src="./assets/img/statics/icon-1.png" alt="">
-                      </div>
-                      <div class="part-text">
-                        <span class="number">14,202</span>
-                        <h4 class="title">Total Profit</h4>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-xl-3 col-lg-3 col-sm-6 col-md-3">
-                    <div class="single-static">
-                      <div class="part-img">
-                        <img src="./assets/img/statics/icon-2.png" alt="">
-                      </div>
-                      <div class="part-text">
-                        <span class="number">56.7%</span>
-                        <h4 class="title">Avr. Hit Rate</h4>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-xl-3 col-lg-3 col-sm-6 col-md-3">
-                    <div class="single-static">
-                      <div class="part-img">
-                        <img src="./assets/img/statics/icon-3.png" alt="">
-                      </div>
-                      <div class="part-text">
-                        <span class="number">120.2%</span>
-                        <h4 class="title">Avarage Roi</h4>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-xl-3 col-lg-3 col-sm-6 col-md-3">
-                    <div class="single-static">
-                      <div class="part-img">
-                        <img src="./assets/img/statics/icon-4.png" alt="">
-                      </div>
-                      <div class="part-text">
-                        <span class="number">7500</span>
-                        <h4 class="title">Total Tipster</h4>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-        </div>
-      </div>
-      <!-- statics end -->
-
-      <!-- tips begin -->
-      <div class="tips">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-xl-8 col-lg-8 col-md-9">
-              <div class="section-title">
-                <h4 class="sub-title">
-                  Latest Prediction Tips
-                </h4>
-                <h2>Today's all active tips</h2>
-                <p>Get probable winning tips from professional betting tipsters across  all sports<br/>
-                  and offers from leading bookmakers! See how it works!</p>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-xl-12 col-lg-12">
-              <div class="tips-table">
-                <table class="table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Tipster</th>
-                      <th scope="col">Event</th>
-                      <th scope="col">Bet Closes</th>
-                      <th scope="col">Picks</th>
-                      <th scope="col">Odds</th>
-                      <th scope="col">Stake</th>
-                      <th scope="col">Yeild</th>
-                      <th scope="col"></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">
-                        <a href="#0" class="tipster-pic">
-                          <img src="./assets/img/people/team-member-10.jpg" alt="">
-                        </a>
-                      </th>
-                      <td>
-                        <span class="single-data event">
-                          <a href="#">
-                            Eng v Ban Asia Cup T20
-                          </a>
-                        </span>
-                      </td>
-                      <td>
-                        <span class="suchi">
-                          <span class="date">06 Oct 20</span>
-                          <span class="time">02:30 PM</span>
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          242
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          3.75
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data green">
-                          +20.25
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data green">
-                          +4.75%
-                        </span>
-                      </td>
-                      <td>
-                        <a href="#0" class="buy-tips-btn">
-                          Buy Tips
-                        </a>  
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">
-                        <a href="#0" class="tipster-pic">
-                          <img src="./assets/img/people/team-member-9.jpg" alt="">
-                        </a>
-                      </th>
-                      <td>
-                        <span class="single-data event">
-                          <a href="#0">Ind v Nep Nedhas Trophy T20</a>
-                        </span>
-                      </td>
-                      <td>
-                        <span class="suchi">
-                          <span class="date">06 Oct 20</span>
-                          <span class="time">02:30 PM</span>
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          242
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          3.75
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data green">
-                          +20.25
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data green">
-                          +4.75%
-                        </span>
-                      </td>
-                      <td>
-                        <a href="#0" class="buy-tips-btn">
-                          Buy Tips
-                        </a>  
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">
-                        <a href="#0" class="tipster-pic">
-                          <img src="./assets/img/people/team-member-7.jpg" alt="">
-                        </a>
-                      </th>
-                      <td>
-                        <span class="single-data event">
-                          <a href="#0">
-                            Arg v Ger World Cup 2002
-                          </a>
-                        </span>
-                      </td>
-                      <td>
-                        <span class="suchi">
-                          <span class="date">06 Oct 20</span>
-                          <span class="time">02:30 PM</span>
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          242
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          3.75
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data green">
-                          +20.25
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data green">
-                          +4.75%
-                        </span>
-                      </td>
-                      <td>
-                        <a href="#0" class="buy-tips-btn">
-                          Buy Tips
-                        </a>  
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">
-                        <a href="#0" class="tipster-pic">
-                          <img src="./assets/img/people/team-member-6.jpg" alt="">
-                        </a>
-                      </th>
-                      <td>
-                        <span class="single-data event">
-                          <a href="#0">
-                            Bel v USA Uefa Championship 20
-                          </a>
-                        </span>
-                      </td>
-                      <td>
-                        <span class="suchi">
-                          <span class="date">06 Oct 20</span>
-                          <span class="time">02:30 PM</span>
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          242
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          3.75
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data green">
-                          +20.25
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data green">
-                          +4.75%
-                        </span>
-                      </td>
-                      <td>
-                        <a href="#0" class="buy-tips-btn">
-                          Buy Tips
-                        </a>  
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">
-                        <a href="#0" class="tipster-pic">
-                          <img src="./assets/img/people/team-member-5.jpg" alt="">
-                        </a>
-                      </th>
-                      <td>
-                        <span class="single-data event">
-                          <a href="#0">
-                            Eng v Ban Asia Cup T20
-                          </a>
-                        </span>
-                      </td>
-                      <td>
-                        <span class="suchi">
-                          <span class="date">06 Oct 20</span>
-                          <span class="time">02:30 PM</span>
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          242
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data">
-                          3.75
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data green">
-                          +20.25
-                        </span>
-                      </td>
-                      <td>
-                        <span class="single-data green">
-                          +4.75%
-                        </span>
-                      </td>
-                      <td>
-                        <a href="#0" class="buy-tips-btn">
-                          Buy Tips
-                        </a>  
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+        <div class="winner-info">
+          🎟️ Polla: <strong id="ganador-polla"></strong>
         </div>
       </div>
-      <!-- tips end -->
+    </div>
+  </div>
+</section>
 
-      <!-- feature begin -->
-      <div class="feature">
-        <img src="./assets/img/banner-shape.png" alt="" class="banner-shape">
-        <img src="./assets/img/banner-shape.png" alt="" class="banner-shape">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-xl-8 col-lg-8 col-md-9">
-              <div class="section-title">
-                <h4 class="sub-title">
-                  Why Choose Us
-                </h4>
-                <h2>Features that users get</h2>
-                <p>Get probable winning tips from professional betting tipsters across  all sports<br/>
-                  and offers from leading bookmakers! See how it works!</p>
-              </div>
-            </div>
-          </div>
-          <div class="row justify-content-xl-between justify-content-lg-center">
-            <div class="col-xl-8 col-lg-10 d-xl-flex d-lg-flex d-block align-items-center">
-              <div class="part-all-feature">
-                <div class="row">
-                  <div class="col-xl-4 col-lg-4 col-sm-6 col-md-4">
-                    <div class="single-feature">
-                      <div class="part-icon">
-                        <img src="./assets/img/icon/open-mail.png" alt="">
-                      </div>
-                      <div class="part-text">
-                        <h4 class="title">Receive by Mail</h4>
-                        <a href="#0">Read More 
-                          <img src="./assets/img/icon/right-arrow.png" alt="">
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-xl-4 col-lg-4 col-sm-6 col-md-4">
-                    <div class="single-feature">
-                      <div class="part-icon">
-                        <img src="./assets/img/icon/guarantee-certificate.png" alt="">
-                      </div>
-                      <div class="part-text">
-                        <h4 class="title">Guaranteed Tips</h4>
-                        <a href="#0">Read More 
-                          <img src="./assets/img/icon/right-arrow.png" alt="">
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-xl-4 col-lg-4 col-sm-6 col-md-4">
-                    <div class="single-feature">
-                      <div class="part-icon">
-                        <img src="./assets/img/icon/print-proof.png" alt="">
-                      </div>
-                      <div class="part-text">
-                        <h4 class="title">100% Proofed Tips</h4>
-                        <a href="#0">Read More 
-                          <img src="./assets/img/icon/right-arrow.png" alt="">
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-xl-4 col-lg-4 col-sm-6 col-md-4">
-                    <div class="single-feature">
-                      <div class="part-icon">
-                        <img src="./assets/img/icon/verified-account.png" alt="">
-                      </div>
-                      <div class="part-text">
-                        <h4 class="title">Verified Odds</h4>
-                        <a href="#0">Read More 
-                          <img src="./assets/img/icon/right-arrow.png" alt="">
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-xl-4 col-lg-4 col-sm-6 col-md-4">
-                    <div class="single-feature">
-                      <div class="part-icon">
-                        <img src="./assets/img/icon/protected-profile.png" alt="">
-                      </div>
-                      <div class="part-text">
-                        <h4 class="title">Buyer Protection</h4>
-                        <a href="#0">Read More 
-                          <img src="./assets/img/icon/right-arrow.png" alt="">
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-xl-4 col-lg-4 col-sm-6 col-md-4">
-                    <div class="single-feature">
-                      <div class="part-icon">
-                        <img src="./assets/img/icon/wallet.png" alt="">
-                      </div>
-                      <div class="part-text">
-                        <h4 class="title">Credits Based System</h4>
-                        <a href="#0">Read More 
-                          <img src="./assets/img/icon/right-arrow.png" alt="">
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-3">
-              <div class="part-img">
-                <img src="./assets/img/feature-img.png" alt="">
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- feature end -->
+<!-- ADMIN -->
+<section id="admin">
+  <div class="card">
+    <h3>Admin Panel - M POLLA2026</h3>
 
-      <!-- testimonial begin -->
-      <div class="testimonial">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-xl-8 col-lg-8 col-sm-10">
-                    <div class="testimonial-slider owl-carousel owl-theme">
-                        <div class="single-testimonial">
-                            <div class="part-img">
-                              <div class="part-pic">
-                                <img src="./assets/img/testimonial/comment-user-2.jpg" alt="">
-                              </div>
-                            </div>
-                            <div class="part-text">
-                                <i class="icon-for-quot fas fa-quote-left"></i>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sint nesciunt dignissimos laborum praesentium illo dolorem, fuga commodi? Laudantium totam porro quod nihil eius!</p>
-                                <span class="position">
-                                    Player
-                                </span>
-                                <span class="user-name">
-                                    Illustino Calibia
-                                </span>
-                            </div>
-                        </div>
-                        <div class="single-testimonial">
-                            <div class="part-img">
-                              <div class="part-pic">
-                                <img src="./assets/img/testimonial/comment-user-2.jpg" alt="">
-                              </div>
-                            </div>
-                            <div class="part-text">
-                                <i class="icon-for-quot fas fa-quote-left"></i>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sint nesciunt dignissimos laborum praesentium illo dolorem, fuga commodi? Laudantium totam porro quod nihil eius!</p>
-                                <span class="position">
-                                    Player
-                                </span>
-                                <span class="user-name">
-                                    Illustino Calibia
-                                </span>
-                            </div>
-                        </div>
-                        <div class="single-testimonial">
-                            <div class="part-img">
-                                
-                              <div class="part-pic">
-                                <img src="./assets/img/testimonial/comment-user-3.jpg" alt="">
-                              </div>
-                            </div>
-                            <div class="part-text">
-                                <i class="icon-for-quot fas fa-quote-left"></i>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sint nesciunt dignissimos laborum praesentium illo dolorem, fuga commodi? Laudantium totam porro quod nihil eius!</p>
-                                <span class="position">
-                                    Player
-                                </span>
-                                <span class="user-name">
-                                    Illustino Calibia
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-      </div>
-      <!-- testimonial end -->
+    <div class="stat-box">
+      <div class="val">$<span id="ingresos">0</span></div>
+      <div class="lbl">Ingresos totales</div>
+    </div>
 
-      <!-- bookmakers begin -->
-      <div class="bookmakers">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-xl-8 col-lg-8 col-md-9">
-              <div class="section-title">
-                <h4 class="sub-title">
-                  Our Recommended Bookmakers
-                </h4>
-                <h2>Best online prediction sites</h2>
-                <p>Get probable winning tips from professional betting tipsters across  all sports<br/>
-                  and offers from leading bookmakers! See how it works!</p>
-              </div>
-            </div>
-          </div>
-          <div class="row justify-content-center">
-            <div class="col-xl-3 col-lg-5 col-sm-6 col-md-6">
-              <div class="single-bookmaker">
-                <div class="bookmaker-logo">
-                  <img src="./assets/img/bookamkers/logo-1.png" alt="">
-                </div>
-                <div class="bookmakers-text">
-                  <a href="#0" class="title">Best Odds</a>
-                  <p>Secure the best odds and highest payout</p>
-                </div>
-                <div class="bookies-rating">
-                  <ul>
-                    <li>
-                      <i class="fas fa-star"></i>
-                    </li>
-                    <li>
-                      <i class="fas fa-star"></i>
-                    </li>
-                    <li>
-                      <i class="fas fa-star-half-alt"></i>
-                    </li>
-                    <li>
-                      <i class="far fa-star"></i>
-                    </li>
-                    <li>
-                      <i class="far fa-star"></i>
-                    </li>
-                  </ul>
-                </div>
-                <div class="bookies-button">
-                  <a href="#0">Read Review</a>
-                  <a href="#0">Claim</a>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-5 col-sm-6 col-md-6">
-              <div class="single-bookmaker">
-                <div class="bookmaker-logo">
-                  <img src="./assets/img/bookamkers/logo-2.png" alt="">
-                </div>
-                <div class="bookmakers-text">
-                  <a href="#0" class="title">Get Best Odds</a>
-                  <p>Unrivaled range of sports and markets. Join now</p>
-                </div>
-                <div class="bookies-rating">
-                  <ul>
-                    <li>
-                      <i class="fas fa-star"></i>
-                    </li>
-                    <li>
-                      <i class="fas fa-star"></i>
-                    </li>
-                    <li>
-                      <i class="fas fa-star-half-alt"></i>
-                    </li>
-                    <li>
-                      <i class="far fa-star"></i>
-                    </li>
-                    <li>
-                      <i class="far fa-star"></i>
-                    </li>
-                  </ul>
-                </div>
-                <div class="bookies-button">
-                  <a href="#0">Read Review</a>
-                  <a href="#0">Claim</a>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-5 col-sm-6 col-md-6">
-              <div class="single-bookmaker">
-                <div class="bookmaker-logo">
-                  <img src="./assets/img/bookamkers/logo-3.png" alt="">
-                </div>
-                <div class="bookmakers-text">
-                  <a href="#0" class="title">24 Bettings</a>
-                  <p>Invite your friends and earn 100€ for each new user</p>
-                </div>
-                <div class="bookies-rating">
-                  <ul>
-                    <li>
-                      <i class="fas fa-star"></i>
-                    </li>
-                    <li>
-                      <i class="fas fa-star"></i>
-                    </li>
-                    <li>
-                      <i class="fas fa-star-half-alt"></i>
-                    </li>
-                    <li>
-                      <i class="far fa-star"></i>
-                    </li>
-                    <li>
-                      <i class="far fa-star"></i>
-                    </li>
-                  </ul>
-                </div>
-                <div class="bookies-button">
-                  <a href="#0">Read Review</a>
-                  <a href="#0">Claim</a>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-3 col-lg-5 col-sm-6 col-md-6">
-              <div class="single-bookmaker">
-                <div class="bookmaker-logo">
-                  <img src="./assets/img/bookamkers/logo-4.png" alt="">
-                </div>
-                <div class="bookmakers-text">
-                  <a href="#0" class="title">Betting 777</a>
-                  <p>Bet and get 0.25% back on everything you stake</p>
-                </div>
-                <div class="bookies-rating">
-                  <ul>
-                    <li>
-                      <i class="fas fa-star"></i>
-                    </li>
-                    <li>
-                      <i class="fas fa-star"></i>
-                    </li>
-                    <li>
-                      <i class="fas fa-star-half-alt"></i>
-                    </li>
-                    <li>
-                      <i class="far fa-star"></i>
-                    </li>
-                    <li>
-                      <i class="far fa-star"></i>
-                    </li>
-                  </ul>
-                </div>
-                <div class="bookies-button">
-                  <a href="#0">Read Review</a>
-                  <a href="#0">Claim</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- bookmakers end -->
+    <h4>Control de fase</h4>
+    <div class="admin-grid">
+      <button class="green" onclick="cambiarFase(1)">Fase 1</button>
+      <button class="yellow" onclick="cambiarFase(2)">Fase 2</button>
+      <button class="yellow" onclick="cambiarFase(3)">Fase 3</button>
+    </div>
 
-      <!-- blog begin -->
-      <div class="blog">
-        <img src="./assets/img/banner-shape.png" alt="" class="banner-shape">
-        <img src="./assets/img/banner-shape.png" alt="" class="banner-shape">
-        <div class="container">
-            <div class="row justify-content-center">
-              <div class="col-xl-8 col-lg-8 col-md-9">
-                <div class="section-title">
-                  <h4 class="sub-title">
-                    Our Latest Blogs
-                  </h4>
-                  <h2>Read our amazing tips advise</h2>
-                  <p>Get probable winning tips from professional betting tipsters across  all sports<br/>
-                    and offers from leading bookmakers! See how it works!</p>
-                </div>
-              </div>
-            </div>
-            <div class="row">
-                <div class="col-xl-4 col-lg-6 col-md-6">
-                    <div class="single-blog">
-                        <div class="part-img">
-                            <img src="./assets/img/blog-1.jpg" alt="">
-                            <a href="#" class="view-btn2"><i class="far fa-eye"></i></a>
-                            <div class="post-date">
-                                <span class="date">16</span>
-                                <span class="month">Dec</span>
-                            </div>
-                        </div>
-                        <div class="part-text">
-                            <a href="#" class="title">How could the Premier League resume?</a>
-                            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nobis sint esse vel atque asperiores eligendi vero blanditiis,</p>
-                          <a href="#" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-4 col-lg-6 col-md-6">
-                    <div class="single-blog">
-                        <div class="part-img">
-                            <img src="./assets/img/blog-2.jpg" alt="">
-                            <a href="#" class="view-btn2"><i class="far fa-eye"></i></a>
-                            <div class="post-date">
-                                <span class="date">26</span>
-                                <span class="month">JAn</span>
-                            </div>
-                        </div>
-                        <div class="part-text">
-                            <a href="#" class="title">When coronavirus stops your league</a>
-                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit doloribus aliquid nam temporibus aut?</p>
-                            <a href="#" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-4 col-lg-6 col-md-8">
-                    <div class="single-sidebar">
-                        <div class="popular-news">
-                            <div class="single-post">
-                                <div>
-                                    <div class="part-img">
-                                        <img src="./assets/img/popular-news-1.jpg" alt="">
-                                    </div>
-                                </div>
-                                <div class="part-text">
-                                    <a href="#">How could the Premier League resume?</a>
-                                    <div class="time">
-                                      <span class="date">29-08-1995</span>
-                                      <span class="clock">12:00 am</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="single-post">
-                                <div>
-                                    <div class="part-img">
-                                        <img src="./assets/img/popular-news-2.jpg" alt="">
-                                    </div>
-                                </div>
-                                <div class="part-text">
-                                    <a href="#">How could the Premier League resume?</a>
-                                    <div class="time">
-                                      <span class="date">29-08-1995</span>
-                                      <span class="clock">12:00 am</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="single-post">
-                                <div>
-                                    <div class="part-img">
-                                        <img src="./assets/img/popular-news-3.jpg" alt="">
-                                    </div>
-                                </div>
-                                <div class="part-text">
-                                    <a href="#">How could the Premier League resume?</a>
-                                    <div class="time">
-                                      <span class="date">29-08-1995</span>
-                                      <span class="clock">12:00 am</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="text-center">
-                <a href="#" class="vew-more-news bet-btn bet-btn-base">
-                    <i class="fas fa-redo"></i> See More News
-                </a>
-            </div>
-        </div>
-      </div>
-      <!-- blog end -->
+    <hr class="admin-divider">
 
-      <!-- newsletter begin -->
-      <div class="newsletter">
-        <div class="part-img">
-          <img src="./assets/img/newsletter.png" alt="">
-        </div>
-        <div class="container">
-          <div class="row justify-content-between">
-            <div class="col-xl-7 col-lg-7 d-xl-flex d-lg-flex d-block align-items-center">
-              <div class="newsletter-area">
-                <div class="part-text">
-                  <h3 class="sub-title">Get Always Update News</h3>
-                  <h2>Betipster Newsletter</h2>
-                </div>
-                <div class="part-form">
-                  <form>
-                    <input type="email" placeholder="Enter your email address here...@">
-                    <button type="submit">
-                      <img src="./assets/img/icon/rocket.png" alt="">
-                    </button>
-                  </form>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- newsletter end -->
+    <h4>Control de usuarios</h4>
+    <div class="admin-grid" style="grid-template-columns:1fr 1fr">
+      <button class="green" onclick="abrirSistema()">Habilitar todos</button>
+      <button class="red" onclick="bloquearSistema()">Bloquear todos</button>
+    </div>
 
-      <!-- available-countries begin -->
-      <div class="available-countries">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-xl-8 col-lg-8">
-              <div class="section-title">
-                <h4 class="sub-title">
-                  Countries Where We're Available
-                </h4>
-                <h2>We're spread all over the world</h2>
-                <p>Get probable winning tips from professional betting tipsters across  all sports<br/>
-                  and offers from leading bookmakers! See how it works!</p>
-              </div>
-            </div>
-          </div>
-          <div class="row justify-content-xl-start justify-content-lg-center justify-content-start">
-            <div class="col-xl-4 col-lg-4">
-              <div class="part-img">
-                <img src="./assets/img/global.png" alt="">
-              </div>
-            </div>
-            <div class="col-xl-7 col-lg-9">
-              <div class="flags">
-                <div class="row">
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/001-united-kingdom.png" alt="">
-                      <span>united kingdom</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/003-germany.png" alt="">
-                      <span>germany</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/002-united-states.png" alt="">
-                      <span>united states</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/004-brazil.png" alt="">
-                      <span>brazil</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/005-sweden.png" alt="">
-                      <span>sweden</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/006-canada.png" alt="">
-                      <span>canada</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/007-portugal.png" alt="">
-                      <span>portugal</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/008-ireland.png" alt="">
-                      <span>ireland</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/009-south-africa.png" alt="">
-                      <span>south africa</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/010-israel.png" alt="">
-                      <span>israel</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/011-saudi-arabia.png" alt="">
-                      <span>saudi arabia</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/012-bangladesh.png" alt="">
-                      <span>bangladesh</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/013-mauritania.png" alt="">
-                      <span>mauritania</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/016-bhutan.png" alt="">
-                      <span>bhutan</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/017-tonga.png" alt="">
-                      <span>tonga</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/014-niger.png" alt="">
-                      <span>niger</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/015-norfolk-island.png" alt="">
-                      <span>norfolk island</span>
-                    </div>
-                  </div>
-                  <div class="col-xl-2 col-lg-2 col-3 col-sm-2">
-                    <div class="single-flag">
-                      <img src="./assets/img/flag/020-nepal.png" alt="">
-                      <span>nepal</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- available-countries end -->
+    <hr class="admin-divider">
 
-      <!-- footer begin -->
-      <div class="footer">
-        <a href="index.html" class="site-logo">
-          <img src="./assets/img/logo.png" alt="">
-        </a>
-        <div class="container">
-            <div class="row justify-content-between">
-                <div class="col-xl-4 col-lg-5 col-md-10">
-                    <div class="about-widget">
-                        <a class="site-title" href="index.html">
-                            The Betipstar
-                        </a>
-                        <p>Betipstar offers you all the best online prediction from every corner of the planet with thousands of online prediction markets.</p>
-                        <div class="social">
-                            <ul>
-                                <li>
-                                    <a href="#" class="social-icon">
-                                        <i class="fab fa-facebook-f"></i>
-                                    </a>
-                                    <a href="#" class="social-icon">
-                                        <i class="fab fa-twitter"></i>
-                                    </a>
-                                    <a href="#" class="social-icon">
-                                        <i class="fab fa-instagram"></i>
-                                    </a>
-                                    <a href="#" class="social-icon">
-                                        <i class="fab fa-pinterest-p"></i>
-                                    </a>
-                                    <a href="#" class="social-icon">
-                                        <i class="fab fa-facebook-f"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="support">
-                            <ul>
-                                <li>
-                                    <span class="icon">
-                                        <img src="./assets/img/svg/email.svg" alt="">
-                                    </span>
-                                    <span class="text">
-                                        <span class="title">Mail Us</span>
-                                        <span class="descr">don't@reply.com</span>
-                                    </span>
-                                </li>
-                                <li>
-                                    <span class="icon">
-                                        <img src="./assets/img/svg/phone-call.svg" alt="">
-                                    </span>
-                                    <span class="text">
-                                        <span class="title">Get In Touch</span>
-                                        <span class="descr">+88 015 00 00 00</span>
-                                    </span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-2 col-lg-2 col-md-3 col-sm-4">
-                    <div class="useful-links">
-                        <h3>Useful links</h3>
-                        <ul>
-                            <li>
-                                <a href="#">in-play</a>
-                            </li>
-                            <li>
-                                <a href="#">promotions</a>
-                            </li>
-                            <li>
-                                <a href="#">statics</a>
-                            </li>
-                            <li>
-                                <a href="#">results</a>
-                            </li>
-                            <li>
-                                <a href="#">predict now</a>
-                            </li>
-                            <li>
-                                <a href="#">game results</a>
-                            </li>
-                            <li>
-                                <a href="#">standings</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-xl-2 col-lg-2 col-md-3 col-sm-4">
-                    <div class="useful-links">
-                        <h3>Connect Us</h3>
-                        <ul>
-                            <li>
-                                <a href="#">about us</a>
-                            </li>
-                            <li>
-                                <a href="#">blog</a>
-                            </li>
-                            <li>
-                                <a href="#">blog details</a>
-                            </li>
-                            <li>
-                                <a href="#">service</a>
-                            </li>
-                            <li>
-                                <a href="#">contact us</a>
-                            </li>
-                            <li>
-                                <a href="#">team overview</a>
-                            </li>
-                            <li>
-                                <a href="#">schedule</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4">
-                    <div class="useful-links">
-                        <h3>probable Tips</h3>
-                        <ul>
-                            <li>
-                                <a href="#">football</a>
-                            </li>
-                            <li>
-                                <a href="#">tennis</a>
-                            </li>
-                            <li>
-                                <a href="#">basketball</a>
-                            </li>
-                            <li>
-                                <a href="#">ice hockey</a>
-                            </li>
-                            <li>
-                                <a href="#">volleyball</a>
-                            </li>
-                            <li>
-                                <a href="#">badminton</a>
-                            </li>
-                            <li>
-                                <a href="#">baseball</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xl-12 col-lg-12">
-                            <div class="payment-method">
-                                <h6 class="payment-method-title">
-                                    Payment methods are We accept 
-                                </h6>
-                                <div class="all-method">
-                                    <div class="single-method">
-                                        <img src="./assets/img/brand-1.png" alt="">
-                                    </div>
-                                    <div class="single-method">
-                                        <img src="./assets/img/brand-2.png" alt="">
-                                    </div>
-                                    <div class="single-method">
-                                        <img src="./assets/img/brand-3.png" alt="">
-                                    </div>
-                                    <div class="single-method">
-                                        <img src="./assets/img/brand-4.png" alt="">
-                                    </div>
-                                    <div class="single-method">
-                                        <img src="./assets/img/brand-5.png" alt="">
-                                    </div>
-                                    
-                                    <div class="single-method">
-                                        <img src="./assets/img/brand-5.png" alt="">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-      </div>
-      <!-- footer end -->
+    <h4>Pollas registradas</h4>
+    <div id="lista"><div class="empty"><span>📋</span>Cargando...</div></div>
+  </div>
+</section>
 
-      <!-- copyright footer begin -->
-      <div class="copyright-footer">
-        <div class="container">
-            <div class="row justify-content-between">
-                <div class="col-xl-5 col-md-6 col-lg-6 d-lg-flex d-lg-flex d-block align-items-center">
-                    <p class="copyright-text">
-                        <a href="#">Betipstar</a> © 2020. Privacy & Policy
-                    </p>
-                </div>
-                <div class="text-right col-md-6 col-xl-4 col-lg-6 d-xl-flex d-lg-flex d-block align-items-center">
-                    <p class="copyright-text">
-                        Powerd By <a href="https://themeforest.net/user/autworks/portfolio">Autworks ( Envato Author )</a>
-                    </p>
-                </div>
-            </div>
-        </div>
-      </div>
-      <!-- copyright footer end -->
+<!-- TICKET MODAL -->
+<div id="ticketModal" class="modal-bg">
+  <div class="modal-card">
+    <h3 id="modalTitle">Comprar</h3>
+    
+    <div class="counter">
+      <button class="yellow" onclick="changeQty(-1)">−</button>
+      <span id="qty">1</span>
+      <button class="yellow" onclick="changeQty(1)">+</button>
+    </div>
 
-      <!-- jquery -->
-      <script src="./assets/js/jquery.js"></script>
-      <!-- propper js -->
-      <script src="./assets/js/popper.min.js"></script>
-      <!-- bootstrap -->
-      <script src="./assets/js/bootstrap.min.js"></script>
-      <!-- owl carousel -->
-      <script src="./assets/js/owl.carousel.min.js"></script>
-      <!-- clock js -->
-      <script src="./assets/js/clock.min.js"></script>
-      <!-- main -->
-      <script src="./assets/js/main.js"></script>
-  </body>
+    <div class="total-box">
+      <div class="lbl">TOTAL</div>
+      <div class="val">$<span id="total">5</span></div>
+    </div>
+
+    <div id="forms"></div>
+
+    <button class="green" onclick="generatePollas()">✓ Generar pollas</button>
+    <button class="red" onclick="closeTicket()">✕ Cerrar</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore, collection, addDoc, getDocs,
+  query, where, updateDoc, doc, setDoc, getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+  getAuth, onAuthStateChanged,
+  signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+/* ── CONFIG ── */
+const firebaseConfig = {
+  apiKey: "AIzaSyCiRGrB2YogEkSimK5PkJHl9jI-7F6GOqI",
+  authDomain: "polla2026-f5bca.firebaseapp.com",
+  projectId: "polla2026-f5bca",
+  storageBucket: "polla2026-f5bca.firebasestorage.app",
+  messagingSenderId: "1022091921018",
+  appId: "1:1022091921018:web:378028f9d0a16900349dc3"
+};
+
+const app  = initializeApp(firebaseConfig);
+const db   = getFirestore(app);
+const auth = getAuth(app);
+
+const ADMIN_UID = "LEzwX8i10JO9ZmvT4AJ8HSyNEcz2";
+const precios   = { 1: 5, 2: 7, 3: 12 };
+const equipos   = [
+  "Brasil","Argentina","Francia","España","Alemania",
+  "Portugal","Italia","México","Colombia","Uruguay",
+  "Inglaterra","Países Bajos","Bélgica","Croacia","Senegal",
+  "Dinamarca","Suecia","Noruega","Islandia","Suiza",
+  "Japón","Corea del Sur","Australia","Nueva Zelanda","Marruecos",
+  "Egipto","Nigeria","Costa Rica","Panamá","Honduras"
+];
+
+let user    = null;
+let usuario = null;
+let participantesGlobal = [];
+
+/* ── HELPERS ── */
+const $  = id => document.getElementById(id);
+const show = id => { $(id).style.display = "block"; };
+const hide = id => { $(id).style.display = "none";  };
+
+function setStatus(elId, msg, type = "") {
+  const el = $(elId);
+  if (!el) return;
+  el.textContent = msg;
+  el.className = type;
+}
+
+/* ── TABS ── */
+window.switchTab = (tab) => {
+  document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+  $('tab-' + tab).style.display = 'block';
+  
+  document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+
+  if (tab === 'sorteo') {
+    loadParticipantesParaSorteo();
+    iniciarContador();
+  }
+};
+
+/* ── AUTH STATE ── */
+onAuthStateChanged(auth, async (u) => {
+  user = u;
+
+  if (!u) {
+    hide("app"); hide("admin"); hide("topbar");
+    show("auth");
+    return;
+  }
+
+  $("topbar").classList.add("visible");
+  $("topbar-email").textContent = u.email;
+
+  try {
+    const snap = await getDoc(doc(db, "usuarios", u.uid));
+    usuario = snap.exists() ? snap.data() : null;
+  } catch (e) {
+    usuario = null;
+  }
+
+  hide("auth");
+  show("app");
+  if (u.uid === ADMIN_UID) show("admin");
+
+  loadMis();
+  if (u.uid === ADMIN_UID) loadAdmin();
+});
+
+/* ── LOGIN ── */
+window.login = async () => {
+  const email = $("email").value.trim();
+  const pass  = $("pass").value;
+  if (!email || !pass) return setStatus("status", "Completa los campos", "err");
+  setStatus("status", "Ingresando...");
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+  } catch (e) {
+    setStatus("status", tradError(e.code), "err");
+  }
+};
+
+/* ── REGISTER ── */
+window.register = async () => {
+  const email = $("email").value.trim();
+  const pass  = $("pass").value;
+  if (!email || !pass) return setStatus("status", "Completa los campos", "err");
+  if (pass.length < 6)  return setStatus("status", "La contraseña debe tener al menos 6 caracteres", "err");
+  setStatus("status", "Registrando...");
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await setDoc(doc(db, "usuarios", cred.user.uid), {
+      email,
+      habilitado: false,
+      bloqueado:  false,
+      creado:     Date.now()
+    });
+    setStatus("status", "Registro exitoso. Espera habilitación del admin.", "ok");
+  } catch (e) {
+    setStatus("status", tradError(e.code), "err");
+  }
+};
+
+/* ── LOGOUT ── */
+window.logout = () => signOut(auth);
+
+/* ── AUTOCOMPLETE ── */
+window.buscar = (el, boxId) => {
+  const val = el.value.toLowerCase().trim();
+  const box = $(boxId);
+  box.innerHTML = "";
+  if (!val) { box.style.display = "none"; return; }
+
+  const matches = equipos.filter(e => e.toLowerCase().includes(val));
+  if (!matches.length) { box.style.display = "none"; return; }
+
+  matches.forEach(e => {
+    const d = document.createElement("div");
+    d.textContent = e;
+    d.onclick = () => { el.value = e; box.innerHTML = ""; box.style.display = "none"; };
+    box.appendChild(d);
+  });
+  box.style.display = "block";
+};
+
+document.addEventListener("click", (e) => {
+  ["sugerencias","sug2"].forEach(id => {
+    const box = $(id);
+    if (box && !box.contains(e.target)) {
+      box.style.display = "none";
+    }
+  });
+});
+
+/* ── GUARDAR POLLA ── */
+window.guardar = async () => {
+  if (!user) return;
+
+  if (usuario?.bloqueado)  return setStatus("status-app", "Tu cuenta está bloqueada.", "err");
+  if (!usuario?.habilitado && user.uid !== ADMIN_UID)
+    return setStatus("status-app", "Tu cuenta aún no fue habilitada por el admin.", "err");
+
+  const campeon    = $("campeon").value.trim();
+  const subcampeon = $("subcampeon").value.trim();
+  const tercero    = $("tercero").value.trim();
+  const cuarto     = $("cuarto").value.trim();
+  const fase       = $("fase").value;
+
+  if (!campeon || !subcampeon || !tercero || !cuarto)
+    return setStatus("status-app", "Completa todos los equipos.", "err");
+
+  setStatus("status-app", "Guardando...");
+
+  try {
+    await addDoc(collection(db, "pollas"), {
+      uid:         user.uid,
+      email:       user.email,
+      campeon, subcampeon, tercero, cuarto,
+      fase:        Number(fase),
+      estado:      "pendiente",
+      monto:       precios[Number(fase)],
+      created:     Date.now()
+    });
+    setStatus("status-app", "✓ Polla guardada correctamente", "ok");
+    ["campeon","subcampeon","tercero","cuarto"].forEach(id => { $(id).value = ""; });
+    loadMis();
+  } catch (e) {
+    setStatus("status-app", "Error al guardar. Intenta de nuevo.", "err");
+    console.error(e);
+  }
+};
+
+/* ── MIS POLLAS ── */
+async function loadMis() {
+  if (!user) return;
+  const q = query(collection(db, "pollas"), where("uid", "==", user.uid));
+  const s = await getDocs(q);
+
+  if (s.empty) {
+    $("mis").innerHTML = `<div class="empty"><span>🏆</span>Aún no tienes pollas guardadas</div>`;
+    return;
+  }
+
+  let h = "";
+  s.forEach(d => {
+    const p = d.data();
+    const faseLabel = { 1: "Fase 1 · $5", 2: "Fase 2 · $7", 3: "Fase 3 · $12" };
+    h += `<div class="polla-card">
+      <span class="fase-tag">${faseLabel[p.fase] || "Fase " + p.fase}</span><br>
+      🥇 ${p.campeon || "—"} &nbsp; 🥈 ${p.subcampeon || "—"} &nbsp;
+      🥉 ${p.tercero || "—"} &nbsp; 4° ${p.cuarto || "—"}
+    </div>`;
+  });
+  $("mis").innerHTML = h;
+}
+
+/* ── ADMIN: cargar pollas ── */
+async function loadAdmin() {
+  const s = await getDocs(collection(db, "pollas"));
+  let ing = 0;
+  let h = "";
+
+  s.forEach(d => {
+    const p = d.data();
+    if (p.estado === "pagado") ing += (p.monto || precios[p.fase] || 5);
+
+    h += `<div class="polla-card">
+      <span class="fase-tag">Fase ${p.fase}</span>
+      <div style="font-size:12px;color:var(--muted);margin:2px 0">${p.email || p.uid}</div>
+      🥇 ${p.campeon} · 🥈 ${p.subcampeon} · 🥉 ${p.tercero} · 4° ${p.cuarto}
+    </div>`;
+  });
+
+  $("lista").innerHTML = h || `<div class="empty"><span>📋</span>Sin pollas aún</div>`;
+  $("ingresos").textContent = ing;
+}
+
+/* ── CARGAR PARTICIPANTES PARA SORTEO ── */
+async function loadParticipantesParaSorteo() {
+  const s = await getDocs(collection(db, "pollas"));
+  participantesGlobal = [];
+
+  s.forEach(d => {
+    const p = d.data();
+    participantesGlobal.push({
+      uid: p.uid,
+      email: p.email,
+      campeon: p.campeon,
+      subcampeon: p.subcampeon,
+      tercero: p.tercero,
+      cuarto: p.cuarto,
+      fase: p.fase,
+      pollaData: p
+    });
+  });
+
+  mostrarParticipantes();
+}
+
+function mostrarParticipantes() {
+  const lista = $("lista-participantes");
+  lista.innerHTML = "";
+  $("total-participantes").textContent = participantesGlobal.length;
+
+  participantesGlobal.forEach((p, idx) => {
+    const card = document.createElement("div");
+    card.className = "participante-card";
+    card.innerHTML = `
+      <strong>#${idx + 1}</strong>
+      <small>${p.email.split('@')[0]}</small>
+      <small>F${p.fase}</small>
+    `;
+    lista.appendChild(card);
+  });
+}
+
+/* ── SORTEO ── */
+window.sortearGanador = () => {
+  if (participantesGlobal.length === 0) {
+    alert("❌ No hay participantes para sortear");
+    return;
+  }
+
+  const idx = Math.floor(Math.random() * participantesGlobal.length);
+  const ganador = participantesGlobal[idx];
+
+  $("ganador-nombre").textContent = ganador.email.toUpperCase();
+  $("ganador-email").textContent = ganador.email;
+  $("ganador-polla").textContent = `${ganador.campeon} - ${ganador.subcampeon} - ${ganador.tercero} - ${ganador.cuarto}`;
+
+  $("winner-section").classList.add("show");
+  $("btn-sortear-participar").style.display = "none";
+
+  crearConfetti();
+  
+  setTimeout(() => {
+    $("winner-section").scrollIntoView({ behavior: 'smooth' });
+  }, 500);
+};
+
+function crearConfetti() {
+  for (let i = 0; i < 60; i++) {
+    const confetti = document.createElement('div');
+    confetti.className = 'ball';
+    confetti.innerText = ['⚽', '🎉', '🏆', '✨'][Math.floor(Math.random() * 4)];
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.top = '-10px';
+    document.body.appendChild(confetti);
+
+    let top = 0;
+    const velocidad = Math.random() * 5 + 2;
+
+    const caer = setInterval(() => {
+      top += velocidad;
+      confetti.style.top = top + 'px';
+      if (top > window.innerHeight) {
+        clearInterval(caer);
+        confetti.remove();
+      }
+    }, 30);
+  }
+}
+
+function iniciarContador() {
+  const fechaFin = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
+
+  function actualizarContador() {
+    const ahora = new Date().getTime();
+    const diferencia = fechaFin - ahora;
+
+    if (diferencia > 0) {
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+      $("countdown").textContent = 
+        `${String(dias).padStart(2, '0')}:${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+    } else {
+      $("countdown").textContent = '¡SORTEO REALIZADO!';
+    }
+  }
+
+  actualizarContador();
+  setInterval(actualizarContador, 1000);
+}
+
+/* ── FASE ── */
+window.cambiarFase = async (f) => {
+  await setDoc(doc(db, "config", "torneo"), { fase: f });
+  alert("Fase " + f + " activada");
+};
+
+/* ── HABILITAR / BLOQUEAR ── */
+window.abrirSistema = async () => {
+  const s = await getDocs(collection(db, "usuarios"));
+  const ops = s.docs.map(u => updateDoc(doc(db, "usuarios", u.id), { habilitado: true, bloqueado: false }));
+  await Promise.all(ops);
+  alert("Todos los usuarios habilitados");
+};
+
+window.bloquearSistema = async () => {
+  const s = await getDocs(collection(db, "usuarios"));
+  const ops = s.docs.map(u => updateDoc(doc(db, "usuarios", u.id), { bloqueado: true }));
+  await Promise.all(ops);
+  alert("Todos los usuarios bloqueados");
+};
+
+/* ── TRAD ERRORES ── */
+function tradError(code) {
+  const map = {
+    "auth/user-not-found":      "Usuario no encontrado",
+    "auth/wrong-password":      "Contraseña incorrecta",
+    "auth/invalid-email":       "Correo inválido",
+    "auth/email-already-in-use":"El correo ya está registrado",
+    "auth/weak-password":       "Contraseña muy débil (mín. 6 caracteres)",
+    "auth/invalid-credential":  "Correo o contraseña incorrectos",
+    "auth/too-many-requests":   "Demasiados intentos. Intenta más tarde",
+  };
+  return map[code] || "Error: " + code;
+}
+
+// Exponer funciones de tickets al window global
+window.openTicket = openTicket;
+window.closeTicket = closeTicket;
+window.changeQty = changeQty;
+window.generatePollas = generatePollas;
+
+});
+
+// TICKETS (fuera del módulo)
+let currentPrice = 5;
+
+function openTicket(f, p) {
+  currentPrice = p;
+  document.getElementById("qty").innerText = 1;
+  document.getElementById("total").innerText = p;
+  document.getElementById("ticketModal").classList.add("active");
+  document.getElementById("modalTitle").innerText = 'COMPRA - FASE ' + f;
+  generateForms(1);
+}
+
+function closeTicket() {
+  document.getElementById("ticketModal").classList.remove("active");
+}
+
+function changeQty(n) {
+  let q = parseInt(document.getElementById("qty").innerText) + n;
+  if (q < 1) q = 1;
+  document.getElementById("qty").innerText = q;
+  document.getElementById("total").innerText = q * currentPrice;
+  generateForms(q);
+}
+
+function generateForms(q) {
+  const forms = document.getElementById("forms");
+  forms.innerHTML = '';
+  for (let i = 1; i <= q; i++) {
+    forms.innerHTML += `
+      <div class='dynamicPolla'>
+        <h4>Polla ${String(i).padStart(3,'0')}</h4>
+        <input placeholder='Campeón' class='polla-campeon'>
+        <input placeholder='Subcampeón' class='polla-subcampeon'>
+        <input placeholder='Tercero' class='polla-tercero'>
+        <input placeholder='Cuarto' class='polla-cuarto'>
+      </div>`;
+  }
+}
+
+function generatePollas() {
+  const pollas = document.querySelectorAll('.dynamicPolla');
+  let validas = true;
+
+  pollas.forEach(polla => {
+    const campeon = polla.querySelector('.polla-campeon').value.trim();
+    const subcampeon = polla.querySelector('.polla-subcampeon').value.trim();
+    const tercero = polla.querySelector('.polla-tercero').value.trim();
+    const cuarto = polla.querySelector('.polla-cuarto').value.trim();
+
+    if (!campeon || !subcampeon || !tercero || !cuarto) {
+      validas = false;
+    }
+  });
+
+  if (!validas) {
+    alert('❌ Completa todos los campos de cada polla');
+    return;
+  }
+
+  for (let i = 0; i < 40; i++) {
+    let b = document.createElement('div');
+    b.className = 'ball';
+    b.innerText = ['⚽', '🎉', '🏆'][Math.floor(Math.random() * 3)];
+    b.style.left = Math.random() * window.innerWidth + 'px';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 2000);
+  }
+
+  alert('✅ Pollas generadas correctamente');
+  closeTicket();
+}
+</script>
+
+</body>
 </html>
